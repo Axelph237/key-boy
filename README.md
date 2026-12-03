@@ -63,6 +63,19 @@ Queries take free text plus `app:<name>` and `mode:<mode>`. Watching held keys l
 
 ## Installation
 
+### Prebuilt binary (macOS, Apple silicon)
+
+Download `kb` from the [latest release](https://github.com/Axelph237/key-boy/releases/latest) and put it on your `PATH`:
+
+```sh
+curl -L https://github.com/Axelph237/key-boy/releases/latest/download/kb-aarch64-apple-darwin.tar.gz | tar -xz
+mkdir -p ~/.local/bin && mv kb ~/.local/bin/
+```
+
+If you downloaded the archive in a browser instead, macOS may block the binary. Clear the block with `xattr -d com.apple.quarantine ~/.local/bin/kb`.
+
+### From source
+
 You need a Rust toolchain ([rustup.rs](https://rustup.rs)).
 
 ```sh
@@ -71,9 +84,9 @@ cd key-boy
 cargo install --path .
 ```
 
-Or install without cloning: `cargo install --git https://github.com/Axelph237/key-boy`.
+Or install without cloning: `cargo install --git https://github.com/Axelph237/key-boy`. Either way, this puts `kb` in `~/.cargo/bin`.
 
-This puts `kb` in `~/.cargo/bin`. Run `kb check` to see what it found.
+Run `kb check` to see what it found.
 
 ---
 
